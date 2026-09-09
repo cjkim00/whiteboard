@@ -5,7 +5,7 @@ import { supabase } from "../supabase-client/SupabaseClient.js";
 import RegisterPage from "../register/RegisterPage";
 import { testDatabaseSelect } from "../supabase-client/SupabaseClient.js";
 import { testDatabaseInsert } from "../supabase-client/SupabaseClient.js";
-
+import { loginUser } from "../supabase-client/SupabaseClient.js";
 export default function LoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -43,6 +43,7 @@ export default function LoginPage() {
         e.preventDefault();
         console.log("submit");
         //test supabase auth
+        loginUser(email, password);
 
     }
     
