@@ -1,7 +1,14 @@
-import { memo } from "react";
-import type { DrawTypes } from "../types/types";
-import { DrawingLayer } from "./DrawingLayer";
+'use-client'
 
-export default memo(function StaticCanvas({ elements }: { elements: readonly DrawTypes[] }) {
-    return <DrawingLayer elements={elements} />;
-});
+type StaticCanvasProps = {
+    
+}
+
+export default function StaticCanvas() {
+    return(
+        <canvas style={{width:500, height: 500, backgroundColor: "gray"}}
+            onPointerDown={props.onPointerDown}
+            onPointerMove={props.onPointerMove}
+        />
+    );
+}
