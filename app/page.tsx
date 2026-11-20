@@ -1,8 +1,12 @@
-import LoginPage from "./login/LoginPage";
-import RegisterPage from "./register/RegisterPage";
+import Link from "next/link";
+import LoginPage from "./login/page";
+import RegisterPage from "./register/page";
 
 export default function Home() {
   return (
-    <LoginPage />
+    <main>
+      <LoginPage />
+      <Link href="/register">Register</Link>
+    </main>
   );
 }

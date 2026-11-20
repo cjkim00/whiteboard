@@ -4,7 +4,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ucbcyflzfuj
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_TVXIxKcqzbc8X1BznzFQEQ_YZ68xPix";
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
-
+//TODO: move functions into separate files based on usage
 //Test Functions
 export async function testDatabaseSelect() {
     const { data, error } = await supabase

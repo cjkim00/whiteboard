@@ -2,15 +2,16 @@
 import { useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { supabase } from "../supabase-client/SupabaseClient.js";
-import RegisterPage from "../register/RegisterPage";
 import { testDatabaseSelect } from "../supabase-client/SupabaseClient.js";
 import { testDatabaseInsert } from "../supabase-client/SupabaseClient.js";
 import { loginUser } from "../supabase-client/SupabaseClient.js";
+import { useRouter } from "next/navigation";
 export default function LoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [submitted, setSubmitted] = useState(false);
     const [success, setSuccess] = useState(false);
+    const router = useRouter();
 
     async function testDatabaseSelect() {
         const { data, error } = await supabase
@@ -44,7 +45,8 @@ export default function LoginPage() {
         console.log("submit");
         //test supabase auth
         loginUser(email, password);
-
+        
+        router.push("/homepage");
     }
     
     return (
@@ -70,7 +72,6 @@ export default function LoginPage() {
                 <button onClick={testDatabaseSelect}>Database</button>
                 <button onClick={(e) => testDatabaseInsert(email)}>insert</button>
             </div>
-            <RegisterPage />
         </>
 
     );
