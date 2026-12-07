@@ -1,37 +1,61 @@
-import { drawingTools, type StrokeStyle, type ToolSelection } from "../canvases/drawingTools";
+import type { ChangeEvent } from "react";
+import { toolSelections, type StrokeStyle, type ToolSelection } from "../canvases/drawingTools";
 
-type ToolSelectorProps = {
+interface ToolSelectorProps {
     activeTool: ToolSelection;
     style: StrokeStyle;
     canUndo: boolean;
+    zoomPercent: number;
+    onZoomChange(percent: number): void;
     onToolChange(tool: ToolSelection): void;
     onStyleChange(style: StrokeStyle): void;
     onUndo(): void;
-};
+}
 
-export default function ToolSelector({
-    activeTool, style, canUndo, onToolChange, onStyleChange, onUndo,
-}: ToolSelectorProps) {
+// Render controls for drawing tools, stroke style, zoom, and undo.
+export default function ToolSelector(props: ToolSelectorProps) {
+    const { activeTool, style, canUndo, zoomPercent, onZoomChange, onToolChange, onStyleChange, onUndo } = props;
+
+    function handleColorChange(event: ChangeEvent<HTMLInputElement>) {
+        onStyleChange({ ...style, strokeColor: event.target.value });
+    }
+
+    function handleSizeChange(event: ChangeEvent<HTMLInputElement>) {
+        onStyleChange({ ...style, strokeWidth: event.target.valueAsNumber });
+    }
+
+    function handleZoomChange(event: ChangeEvent<HTMLInputElement>) {
+        onZoomChange(event.target.valueAsNumber);
+    }
+
+    function renderToolButton(selection: ToolSelection) {
+        function handleToolClick() {
+            onToolChange(selection);
+        }
+
+        return (
+            <button
+                key={selection.label}
+                type="button"
+                aria-pressed={activeTool === selection}
+                className="rounded border px-3 py-1 aria-pressed:bg-gray-900 aria-pressed:text-white"
+                onClick={handleToolClick}
+            >
+                {selection.label}
+            </button>
+        );
+    }
+
     return (
         <div role="group" aria-label="Drawing tools" className="flex flex-wrap items-center gap-2">
-            {drawingTools.map((selection) => (
-                <button
-                    key={selection.label}
-                    type="button"
-                    aria-pressed={activeTool === selection}
-                    className="rounded border px-3 py-1 aria-pressed:bg-gray-900 aria-pressed:text-white"
-                    onClick={() => onToolChange(selection)}
-                >
-                    {selection.label}
-                </button>
-            ))}
+            {toolSelections.map(renderToolButton)}
             <label className="flex items-center gap-2">
                 Color
                 <input
                     type="color"
                     className="h-8 w-10 cursor-pointer"
                     value={style.strokeColor}
-                    onChange={(event) => onStyleChange({ ...style, strokeColor: event.target.value })}
+                    onChange={handleColorChange}
                 />
             </label>
             <label className="flex items-center gap-2">
@@ -43,9 +67,23 @@ export default function ToolSelector({
                     step={1}
                     aria-valuetext={style.strokeWidth + " px"}
                     value={style.strokeWidth}
-                    onChange={(event) => onStyleChange({ ...style, strokeWidth: event.target.valueAsNumber })}
+                    onChange={handleSizeChange}
                 />
                 <span aria-hidden="true" className="w-10 tabular-nums">{style.strokeWidth} px</span>
+            </label>
+            <label className="flex items-center gap-2">
+                Zoom
+                <input
+                    type="range"
+                    min={25}
+                    max={400}
+                    step={5}
+                    value={zoomPercent}
+                    aria-label="Zoom"
+                    aria-valuetext={zoomPercent + "%"}
+                    onChange={handleZoomChange}
+                />
+                <span aria-hidden="true" className="w-10 tabular-nums">{zoomPercent}%</span>
             </label>
             <button
                 type="button"

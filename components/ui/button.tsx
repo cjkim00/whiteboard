@@ -40,17 +40,16 @@ const buttonVariants = cva(
   }
 )
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+interface ButtonProps extends ButtonPrimitive.Props, VariantProps<typeof buttonVariants> {}
+
+// Render a button with the requested visual variant and size.
+function Button(props: ButtonProps) {
+  const { className, variant = "default", size = "default", ...buttonProps } = props
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
+      {...buttonProps}
     />
   )
 }

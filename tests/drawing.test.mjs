@@ -1,10 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { drawingTools } from "../app/canvases/drawingTools.ts";
+import { createTextBox, drawingTools, textTool, toolSelections } from "../app/canvases/drawingTools.ts";
 import { drawElement } from "../app/canvases/renderDrawing.ts";
 
 const style = { strokeColor: "#0055aa", strokeWidth: 8 };
 const origin = { x: 20, y: 30 };
+
+test("the Text tool creates an empty editable box at the chosen board position", () => {
+    assert.ok(toolSelections.includes(textTool));
+    const box = createTextBox(origin, style);
+    assert.deepEqual(bounds(box), { ...origin, width: 200, height: 80 });
+    assert.equal(box.type, "Text");
+    assert.equal(box.text, "");
+    assert.equal(box.strokeColor, style.strokeColor);
+    assert.equal(box.locked, false);
+});
 
 function startTool(label, initialStyle = style) {
     const selection = drawingTools.find((entry) => entry.label === label);

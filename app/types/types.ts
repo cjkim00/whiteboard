@@ -17,7 +17,8 @@ type _DrawObjectBase = Readonly<{
 export type DrawTypes = 
     | FreehandDrawElement
     | CircleDrawElement
-    | RectangleDrawElement;
+    | RectangleDrawElement
+    | TextDrawElement;
 
 
 export type FreehandDrawElement = _DrawObjectBase &
@@ -35,3 +36,8 @@ export type RectangleDrawElement = _DrawObjectBase &
     Readonly<{
         type: "Rectangle";
     }>;
+
+export type TextDrawElement = _DrawObjectBase & Readonly<{
+    type: "Text";
+    text: string;
+}>;

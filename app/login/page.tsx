@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useState, type ChangeEvent, type SyntheticEvent } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { supabase } from "../supabase-client/SupabaseClient.js";
 import { testDatabaseSelect } from "../supabase-client/SupabaseClient.js";
 import { testDatabaseInsert } from "../supabase-client/SupabaseClient.js";
 import { loginUser } from "../supabase-client/SupabaseClient.js";
 import { useRouter } from "next/navigation";
+// Render the sign-in form and database test controls.
 export default function LoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -13,6 +14,7 @@ export default function LoginPage() {
     const [success, setSuccess] = useState(false);
     const router = useRouter();
 
+    // Query the users table and log the result.
     async function testDatabaseSelect() {
         const { data, error } = await supabase
             .from('USERS')
@@ -40,7 +42,8 @@ export default function LoginPage() {
         }
     }
     */
-    function handleSubmit(e) {
+    // Start sign-in and navigate to the boards page.
+    function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
         e.preventDefault();
         console.log("submit");
         //test supabase auth
@@ -49,6 +52,18 @@ export default function LoginPage() {
         router.push("/homepage");
     }
     
+    function handleEmailChange(event: ChangeEvent<HTMLInputElement>) {
+        setEmail(event.target.value);
+    }
+
+    function handlePasswordChange(event: ChangeEvent<HTMLInputElement>) {
+        setPassword(event.target.value);
+    }
+
+    function handleDatabaseInsert() {
+        testDatabaseInsert(email);
+    }
+
     return (
         <>
             <div>
@@ -57,20 +72,20 @@ export default function LoginPage() {
                         type="email"
                         value={email}
                         placeholder="Enter email"
-                        onChange={(e) => setEmail((prev) => e.target.value)}
+                        onChange={handleEmailChange}
                     />
                     <input
                         type="password"
                         value={password}
                         placeholder="enter password"
-                        onChange={(e) => setPassword((prev) => e.target.value)}
+                        onChange={handlePasswordChange}
                     />
                     <input
                         type="submit"
                     />
                 </form>
                 <button onClick={testDatabaseSelect}>Database</button>
-                <button onClick={(e) => testDatabaseInsert(email)}>insert</button>
+                <button onClick={handleDatabaseInsert}>insert</button>
             </div>
         </>
 

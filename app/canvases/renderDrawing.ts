@@ -1,8 +1,11 @@
 import type { DrawTypes, FreehandDrawElement } from "../types/types";
 
+// Paint a freehand stroke or a dot for a single sample.
 function drawFreehand(context: CanvasRenderingContext2D, element: FreehandDrawElement) {
     const [first, ...rest] = element.points;
-    if (!first) return;
+    if (!first) {
+        return;
+    }
 
     context.beginPath();
     if (rest.length === 0) {
@@ -16,6 +19,7 @@ function drawFreehand(context: CanvasRenderingContext2D, element: FreehandDrawEl
     context.stroke();
 }
 
+// Paint an element using its position, shape, and stroke style.
 export function drawElement(context: CanvasRenderingContext2D, element: DrawTypes) {
     context.save();
     context.translate(element.x, element.y);

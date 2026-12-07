@@ -2,6 +2,7 @@
 import { useState } from "react";
 import WhiteboardCell from "./WhiteboardCell";
 
+// Render the board tile on the home page.
 export default function HomePage() {
     //call backend to get user's boards
     //organize the boards into objects

@@ -6,6 +6,7 @@ const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publ
 export const supabase = createClient(supabaseUrl, supabaseKey);
 //TODO: move functions into separate files based on usage
 //Test Functions
+// Fetch users and log the query result.
 export async function testDatabaseSelect() {
     const { data, error } = await supabase
         .from('USERS')
@@ -19,6 +20,7 @@ export async function testDatabaseSelect() {
     return data;
 }
 
+// Test inserting an email into the users table.
 export async function testDatabaseInsert(email) {
     const { data, error } = await supabase
         .from('USERS')
@@ -35,6 +37,7 @@ export async function testDatabaseInsert(email) {
 }
 
 //Register Functions
+// Sign up with Supabase and create a matching user record.
 export async function registerUser(email, password) {
     const { data, error } = await supabase.auth.signUp({
         email,
@@ -52,6 +55,7 @@ export async function registerUser(email, password) {
 }
 
 //Login Functions
+// Sign in with email and password through Supabase.
 export async function loginUser(email, password) {
     const { data, error } =
         await supabase.auth.signInWithPassword({
@@ -68,6 +72,7 @@ export async function loginUser(email, password) {
 }
 
 //Insert new user into database
+// Insert the registered email into the users table.
 async function insertUserIntoDatabase(email) {
         const { data, error } = await supabase
             .from('USERS')

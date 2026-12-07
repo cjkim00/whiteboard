@@ -7,11 +7,13 @@ export const metadata: Metadata = {
   description: "Sign in or create an account.",
 };
 
-export default function RootLayout({
-  children,
-}: {
+interface RootLayoutProps {
   children: React.ReactNode;
-}) {
+}
+
+// Wrap each page in the root HTML document.
+export default function RootLayout(props: RootLayoutProps) {
+  const { children } = props;
   return (
     <html lang="en">
       <body>{children}</body>
